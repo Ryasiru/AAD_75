@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 import java.util.Date;
+import java.util.List;
 
 @Data
 @NoArgsConstructor
@@ -23,4 +24,8 @@ public class Employee {
     private LocalDateTime joinedDate;
     @Enumerated(EnumType.STRING)
     private EmployeeStatus employeeStatus;
+
+    @OneToMany(mappedBy = "employee",
+            cascade = CascadeType.ALL,fetch = FetchType.LAZY)
+    private List<EmployeeDepartment> employeeDepartmentList;
 }

@@ -14,4 +14,12 @@ public class StudentDTO {
     private String studentLastName;
     private String contact;
 
+    private long schoolId;
+
+    public StudentDTO(long studentId, String studentFirstName, String studentLastName, String contact) {
+        this.studentId = studentId;
+        this.studentFirstName = studentFirstName;
+        this.studentLastName = studentLastName;
+        this.contact = contact;
+    }
 }
